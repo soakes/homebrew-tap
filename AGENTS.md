@@ -8,11 +8,12 @@ This is soakes' Homebrew tap (`soakes/tap`). Each tool has one formula in
 - Each tool's Publish Homebrew Formula workflow writes its whole formula here on
   stable tags, as `soakes-automation[bot]`, with a token from the
   soakes-automation GitHub App that only reaches this repository. That's why the
-  App is installed here. It rebases and retries when the other tool's release
+  App is installed here. It rebases and retries when another tool's release
   pushed first. Release candidates never update a formula.
 - Change a formula in its tool's repository: zquota writes it in
-  `.github/workflows/publish-homebrew-formula.yml`, and drydock renders it with
-  `scripts/release/render-formula.sh`. This tap's copy is overwritten on each
+  `.github/workflows/publish-homebrew-formula.yml`, drydock renders it with
+  `scripts/release/render-formula.sh`, and ansible-tools with
+  `scripts/release/render_formula.py`. This tap's copy is overwritten on each
   stable release.
 - When a formula joins the tap, add its row to the README's formula table (the
   description matches the formula's `desc`), and add the tool to `TOOLS` in the

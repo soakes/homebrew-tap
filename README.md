@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/homebrew-tap-readme-hero.svg" width="960" alt="homebrew-tap - small tools, on tap. Homebrew formulae for zquota and drydock, written by each stable release. Install with brew install.">
+  <img src="assets/homebrew-tap-readme-hero.svg" width="960" alt="homebrew-tap - small tools, on tap. Homebrew formulae for my command-line tools, written by each stable release. Install with brew install.">
 </p>
 
 <p align="center">
@@ -10,7 +10,7 @@
 
 ---
 
-My Homebrew tap: a formula for each of my small command-line tools, zquota and drydock.
+My Homebrew tap: a formula for each of my small command-line tools, zquota, drydock and ansible-tools.
 
 ## Install
 
@@ -20,7 +20,7 @@ Install a formula by its full name, and Homebrew adds the tap as it goes:
 brew install soakes/tap/zquota
 ```
 
-Once the tap is there, `brew install drydock` is enough for the other one.
+Once the tap is there, you can install ansible-tools by its short name: `brew install ansible-tools`.
 
 > Recent Homebrew won't install from a third-party tap until you trust it. If it refuses, run `brew trust soakes/tap` once and install again.
 
@@ -32,7 +32,7 @@ brew uninstall zquota
 brew untap soakes/tap
 ```
 
-drydock runs as a `brew services` job, so stop it with `brew services stop drydock` before you uninstall it. `brew untap` takes away the tap and both formulae, so only run it once you're done with both.
+drydock runs as a `brew services` job, so stop it with `brew services stop soakes/tap/drydock` before you uninstall it. `brew untap` takes away the tap and every formula in it, so only run it once you're done with all of them.
 
 ## Available formulae
 
@@ -40,6 +40,7 @@ drydock runs as a `brew services` job, so stop it with `brew services stop drydo
 |---|---|---|
 | [`zquota`](Formula/zquota.rb) | Z.ai quota monitor with terminal and JSON output | [soakes/zquota](https://github.com/soakes/zquota) |
 | [`drydock`](Formula/drydock.rb) | Prunes unused Docker images, build cache and volumes on a schedule | [soakes/drydock](https://github.com/soakes/drydock) |
+| [`ansible-tools`](Formula/ansible-tools.rb) | View and set inline !vault values in Ansible YAML files | [soakes/ansible-tools](https://github.com/soakes/ansible-tools) |
 
 ## About this tap
 
