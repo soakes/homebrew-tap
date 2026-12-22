@@ -486,6 +486,10 @@ TOOLS = [
         "drydock",
         '<linearGradient id="drydock-markG" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#18A8FF" /><stop offset="0.56" stop-color="#4BD8FF" /><stop offset="1" stop-color="#F5B841" /></linearGradient><symbol id="drydock-mark" viewBox="0 0 64 64"><path d="M14 15V37c0 7 5 12 12 12h12c7 0 12-5 12-12V15" fill="none" stroke="url(#drydock-markG)" stroke-width="7" stroke-linecap="round" /><path d="M23 29l3 7h12l3-7" fill="none" stroke="#F4F8FF" stroke-width="7" stroke-linecap="round" opacity="0.9" /></symbol>\n    ',
     ),
+    (
+        "ansible-tools",
+        '<linearGradient id="ansible-tools-markG" x1="10" y1="10" x2="54" y2="54" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#9B8CFF" /><stop offset="1" stop-color="#3FE0A6" /></linearGradient><symbol id="ansible-tools-mark" viewBox="0 0 64 64"><circle cx="32" cy="32" r="22" fill="none" stroke="url(#ansible-tools-markG)" stroke-width="5" /><path d="M32 32L22.8 22.8" stroke="#F4F8FF" stroke-width="4" stroke-linecap="round" opacity="0.92" /><circle cx="21.7" cy="21.7" r="3.6" fill="#F4F8FF" /><path d="M32 32L41.2 22.8" stroke="#F4F8FF" stroke-width="4" stroke-linecap="round" opacity="0.92" /><circle cx="42.3" cy="21.7" r="3.6" fill="#F4F8FF" /><path d="M32 32L41.2 41.2" stroke="#F4F8FF" stroke-width="4" stroke-linecap="round" opacity="0.92" /><circle cx="42.3" cy="42.3" r="3.6" fill="#F4F8FF" /><path d="M32 32L22.8 41.2" stroke="#F4F8FF" stroke-width="4" stroke-linecap="round" opacity="0.92" /><circle cx="21.7" cy="42.3" r="3.6" fill="#F4F8FF" /><circle cx="32" cy="32" r="5.2" fill="#FFB300" /></symbol>\n    ',
+    ),
 ]
 
 
@@ -500,11 +504,11 @@ def tool_tile(name: str, cx: float, cy: float, size: float) -> str:
     )
 
 
-CYCLE = 14.0
-KEG_XS = (700, 842)
+CYCLE = 7.0 * len(TOOLS)
+KEG_XS = (690, 824, 958)
 KEG_TOP, FLOOR = 112, 262
-TOWER_X = 1100
-NOZZLE = (1046, 172)
+TOWER_X = 1140
+NOZZLE = (1086, 172)
 
 
 def timeline(i: int, local: list[tuple[float, tuple]], off: tuple) -> list[tuple[float, tuple]]:
@@ -620,7 +624,7 @@ def stream(css: list[str], x: float, y0: float, y1: float) -> str:
     )
 
 
-def installed_chips(css: list[str], cx: float, y: float) -> str:
+def installed_chips(css: list[str], right: float, y: float) -> str:
     """Once a glass is poured, a chip says which tool is now installed."""
     parts = []
     for i, (name, _) in enumerate(TOOLS):
@@ -628,7 +632,7 @@ def installed_chips(css: list[str], cx: float, y: float) -> str:
         css.append(keyframes(f"chip{i}", timeline(i, on_off(0.80, 0.97), (0,)), opacity))
         parts.append(
             f'<g opacity="{1 if i == 0 else 0}" {anim(f"chip{i}")}>'
-            f"{chip(cx - chip_width(label) / 2, y, label, GREEN)}</g>"
+            f"{chip(right - chip_width(label), y, label, GREEN)}</g>"
         )
     return "".join(parts)
 
@@ -668,7 +672,7 @@ def keg(name: str, x: float, i: int, css: list[str]) -> str:
 
 def pipe(i: int, x: float, css: list[str]) -> str:
     """The line from a keg to the tower, lit while it pours, with the beer running along it."""
-    y = 74 - 10 * i
+    y = 64 + 10 * i
     d = (
         f"M{num(x)} {KEG_TOP - 13}V{y + 10}Q{num(x)} {y} {num(x + 10)} {y}"
         f"H{TOWER_X - 10}Q{TOWER_X} {y} {TOWER_X} {y + 10}V108"
@@ -734,7 +738,7 @@ def scene_kegs() -> tuple[list[str], str, str, list[tuple[float, float, float, f
         glass_el,
         f'<rect x="{NOZZLE[0] - 40}" y="{FLOOR - 3}" width="80" height="6" rx="3" '
         'fill="#18263A" stroke="#3A4E6A" stroke-width="1" />',
-        installed_chips(css, 985, 104),
+        installed_chips(css, 1176, 24),
         terminal(css, 624, 296, 552),
     ]
     defs = [
@@ -769,11 +773,11 @@ def scene_kegs() -> tuple[list[str], str, str, list[tuple[float, float, float, f
 
 CARD = {
     "title": "homebrew-tap - small tools, on tap",
-    "desc": "Two kegs, zquota and drydock, piped to one tap that pours a glass as each one's "
-    "install command is typed.",
+    "desc": "Three kegs, zquota, drydock and ansible-tools, piped to one tap that pours a glass "
+    "as each one's install command is typed.",
     "headline": ("Small tools, ", "on tap", ".", "Poured from releases."),
     "body": [
-        [("Homebrew formulae for zquota and drydock, written", False)],
+        [("Homebrew formulae for my command-line tools, written", False)],
         [("by each stable release. Install with ", False), ("brew install", True), (".", False)],
     ],
     "meta": ["TRUST", "INSTALL", "UPGRADE", "UNTAP"],
