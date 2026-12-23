@@ -1,8 +1,8 @@
 class Drydock < Formula
   desc "Prunes unused Docker images, build cache and volumes on a schedule"
   homepage "https://github.com/soakes/drydock"
-  url "https://github.com/soakes/drydock/releases/download/v0.1.1/drydock-0.1.1.tar.gz"
-  sha256 "d7f25bc84dd615863747fb6dc9ee9ec0a876942b9ebc50387d33378cc3fcb6fd"
+  url "https://github.com/soakes/drydock/releases/download/v0.1.2/drydock-0.1.2.tar.gz"
+  sha256 "29ed428bcdbd4a7bd83edefa063de579e55ae0a987d41dc038361f90b050b2c1"
   license "MIT"
 
   depends_on :macos
