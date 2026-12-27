@@ -1,8 +1,8 @@
 class Drydock < Formula
   desc "Prunes unused Docker images, build cache and volumes on a schedule"
   homepage "https://github.com/soakes/drydock"
-  url "https://github.com/soakes/drydock/releases/download/v0.1.2/drydock-0.1.2.tar.gz"
-  sha256 "29ed428bcdbd4a7bd83edefa063de579e55ae0a987d41dc038361f90b050b2c1"
+  url "https://github.com/soakes/drydock/releases/download/v0.1.3/drydock-0.1.3.tar.gz"
+  sha256 "8df7aec7c48be7c7da1c3d300dd419b701b508e5e71299165e5856ddc37f27f8"
   license "MIT"
 
   depends_on :macos
@@ -15,7 +15,7 @@ class Drydock < Formula
   def caveats
     <<~EOS
       Start the hourly check, which also runs at login and after sleep:
-        brew services start drydock
+        brew services start soakes/tap/drydock
 
       A prune removes every stopped container, unused network, image no
       container uses, unused volume (named ones too) and all build cache.
