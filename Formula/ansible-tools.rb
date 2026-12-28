@@ -3,8 +3,8 @@ class AnsibleTools < Formula
 
   desc "View and set inline !vault values in Ansible YAML files"
   homepage "https://github.com/soakes/ansible-tools"
-  url "https://github.com/soakes/ansible-tools/releases/download/v1.0.1/ansible_tools-1.0.1.tar.gz"
-  sha256 "3a87c7392cd383a4384b94d62e53c9f4cfb8311aaea919c3f82de9cdd88b8dd5"
+  url "https://github.com/soakes/ansible-tools/releases/download/v1.1.0/ansible_tools-1.1.0.tar.gz"
+  sha256 "e66b6323912c14aa47c9ca40156a3c65669e796c80b892a31b46be74d60e4bf6"
   license "MIT"
 
   depends_on "ansible"
